@@ -15,6 +15,7 @@ const PaymentResult = ({ className = "" }) => {
               <th>요청시각</th>
               <th>승인시각</th>
               <th>차량번호</th>
+              <th>종류</th>
               <th>총 금액</th>
               <th>결제금액</th>
             </tr>
@@ -28,6 +29,15 @@ const PaymentResult = ({ className = "" }) => {
                     <td><DateTime value={payment.requested_at} fallback="-" /></td>
                     <td><DateTime value={payment.approved_at} fallback="-" /></td>
                     <td>{payment.car_number}</td>
+                    <td>
+                      {
+                        payment.amount === payment.discounted_amount
+                          ?
+                          "일반 차량"
+                          :
+                          "친환경 차량"
+                      }
+                    </td>
                     <td>{payment.amount}원</td>
                     <td>{payment.discounted_amount}원</td>
                   </tr>
