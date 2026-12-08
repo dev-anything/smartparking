@@ -57,7 +57,7 @@ class Motor
 
     const int speed_ = 200;
     const int kick_speed_ = 255;
-    const int kick_time_ = 500;
+    const int kick_time_ = 2000;
     const int min_rotate_ = 0;
     const int max_rotate_ = 1000;
 
